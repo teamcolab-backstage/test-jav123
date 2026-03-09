@@ -1,0 +1,31 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: test-jav123
+  title: "test-jav123"
+  description: test-jav123
+  tags:
+    - java
+    - spring-boot
+    - rest-api
+    - backend
+  annotations:
+    github.com/project-slug: testdemorepo/test-jav123
+    backstage.io/techdocs-ref: dir:.
+    backstage.io/ci-cd: https://github.com/testdemorepo/test-jav123/actions
+    backstage.io/kubernetes-id: test-jav123
+    backstage.io/kubernetes-namespace: development
+    prometheus.io/alert: company-prod-alerts
+
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/guests
+  system: system:default/examples
+
+  providesApis:
+    - test-jav123-api
+
+  consumesApis: []
+
+  dependsOn: []
